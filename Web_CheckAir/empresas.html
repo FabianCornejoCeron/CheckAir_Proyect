@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Air HGO - Soluciones para Empresas</title>
+    <link rel="stylesheet" href="empresas-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/auth.js"></script>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNMTAgMTVIMzBWMTguNUgzMi41VjI1SDMwVjI4LjVIMTBWMjVINy41VjE4LjVIMTBWMTVaIiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjIxLjUiIHI9IjMuNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                <span>Check Air HGO</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="solucion.html" class="nav-link">Solución</a>
+                </li>
+                <li class="nav-item">
+                    <a href="empresas.html" class="nav-link active">Para Empresas</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hogares.html" class="nav-link">Para Hogares</a>
+                </li>
+                <li class="nav-item">
+                    <a href="precios.html" class="nav-link">Precios</a>
+                </li>
+                <li class="nav-item">
+                    <a href="nosotros.html" class="nav-link">Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contacto.html" class="nav-link">Contacto</a>
+                </li>
+                
+                <!-- Menú de Login/Usuario - ACTUALIZADO -->
+                <li class="nav-item" id="login-item">
+                    <a href="login.html" class="nav-link login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Acceder
+                    </a>
+                </li>
+
+                <li class="nav-item user-menu" id="user-item" style="display: none;">
+                    <a href="#" class="nav-link user-btn" id="user-link">
+                        <i class="fas fa-user"></i> <span id="username">Usuario</span> <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="perfil.html"><i class="fas fa-user-cog"></i> Mi Perfil</a>
+                        <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section para Empresas -->
+    <section class="enterprise-hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Soluciones de Calidad del Aire para <span class="highlight">Empresas Industriales</span></h1>
+                <p class="hero-subtitle">
+                    Cumple con normativas ambientales, optimiza tus procesos y demuestra tu compromiso 
+                    con la responsabilidad social empresarial con nuestro sistema de monitoreo en tiempo real.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#soluciones" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i>
+                        Ver Soluciones
+                    </a>
+                    <a href="#contacto" class="btn btn-secondary">
+                        <i class="fas fa-calendar-check"></i>
+                        Demo Personalizada
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">≥99%</span>
+                        <span class="stat-label">Cumplimiento NOM</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Monitoreo Continuo</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">60s</span>
+                        <span class="stat-label">Alertas Inmediatas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Reportes Automáticos</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="compliance-dashboard">
+                    <div class="dashboard-header">
+                        <div class="dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span class="dashboard-title">Panel de Cumplimiento NOM</span>
+                    </div>
+                    <div class="dashboard-content">
+                        <div class="compliance-status">
+                            <div class="status-item compliant">
+                                <i class="fas fa-check-circle"></i>
+                                <span>NOM-023-STPS-2012</span>
+                            </div>
+                            <div class="status-item compliant">
+                                <i class="fas fa-check-circle"></i>
+                                <span>NOM-025-STPS-2023</span>
+                            </div>
+                            <div class="status-item warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>NOM-020-STPS-2011</span>
+                            </div>
+                            <div class="status-item compliant">
+                                <i class="fas fa-check-circle"></i>
+                                <span>NOM-043-SEMARNAT-2022</span>
+                            </div>
+                        </div>
+                        <div class="compliance-chart">
+                            <div class="chart-bar" style="width: 85%">
+                                <span>85% Cumplimiento General</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios para Empresas -->
+    <section id="beneficios" class="enterprise-benefits">
+        <div class="container">
+            <h2 class="section-title">Beneficios para tu <span class="highlight">Empresa</span></h2>
+            <p class="section-subtitle">Maximiza tu rentabilidad mientras cumples con tus obligaciones ambientales</p>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Cumplimiento Normativo</h3>
+                    <p>Cumple automáticamente con las NOM mexicanas y evita multas hasta de $500,000 MXN por incumplimiento.</p>
+                    <ul class="benefit-features">
+                        <li><i class="fas fa-check"></i> Reportes automáticos para SEMARNATH</li>
+                        <li><i class="fas fa-check"></i> Documentación para auditorías</li>
+                        <li><i class="fas fa-check"></i> Alertas preventivas de incumplimiento</li>
+                    </ul>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Eficiencia Operativa</h3>
+                    <p>Optimiza tus procesos productivos y reduce costos mediante el monitoreo inteligente de recursos.</p>
+                    <ul class="benefit-features">
+                        <li><i class="fas fa-check"></i> Reducción de mermas y reprocesos</li>
+                        <li><i class="fas fa-check"></i> Optimización de consumo energético</li>
+                        <li><i class="fas fa-check"></i> Mejora continua de procesos</li>
+                    </ul>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Responsabilidad Social</h3>
+                    <p>Demuestra tu compromiso con el medio ambiente y la salud de colaboradores y comunidades aledañas.</p>
+                    <ul class="benefit-features">
+                        <li><i class="fas fa-check"></i> Certificaciones ambientales</li>
+                        <li><i class="fas fa-check"></i> Mejora de imagen corporativa</li>
+                        <li><i class="fas fa-check"></i> Relaciones comunitarias positivas</li>
+                    </ul>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Alertas Preventivas</h3>
+                    <p>Sistema de alertas tempranas que notifica antes de que los niveles alcancen límites críticos.</p>
+                    <ul class="benefit-features">
+                        <li><i class="fas fa-check"></i> Notificaciones en tiempo real</li>
+                        <li><i class="fas fa-check"></i> Múltiples canales (email, SMS, app)</li>
+                        <li><i class="fas fa-check"></i> Protocolos de acción automáticos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soluciones Específicas -->
+    <section id="soluciones" class="enterprise-solutions">
+        <div class="container">
+            <h2 class="section-title">Soluciones para cada <span class="highlight">Sector Industrial</span></h2>
+            
+            <div class="solutions-tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="manufactura">Manufactura</button>
+                    <button class="tab-header" data-tab="quimica">Química</button>
+                    <button class="tab-header" data-tab="mineria">Minería</button>
+                    <button class="tab-header" data-tab="energia">Energía</button>
+                </div>
+
+                <div class="tab-content active" id="manufactura">
+                    <div class="solution-content">
+                        <div class="solution-text">
+                            <h3>Solución para Industria Manufacturera</h3>
+                            <p>Monitoreo integral de emisiones en procesos de producción, áreas de soldadura, pintura y tratamiento de superficies.</p>
+                            <div class="solution-features">
+                                <div class="feature">
+                                    <i class="fas fa-wind"></i>
+                                    <span>Control de VOC y partículas en suspensión</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-temperature-high"></i>
+                                    <span>Monitoreo de gases de combustión</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-hard-hat"></i>
+                                    <span>Protección para trabajadores en línea de producción</span>
+                                </div>
+                            </div>
+                            <a href="#contacto" class="btn btn-primary">Solicitar Cotización</a>
+                        </div>
+                        <div class="solution-image">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c6fe60a90247?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Industria Manufacturera">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="quimica">
+                    <div class="solution-content">
+                        <div class="solution-text">
+                            <h3>Solución para Industria Química</h3>
+                            <p>Sistema especializado para monitoreo de gases tóxicos y compuestos orgánicos volátiles en plantas químicas.</p>
+                            <div class="solution-features">
+                                <div class="feature">
+                                    <i class="fas fa-flask"></i>
+                                    <span>Detección de gases tóxicos y VOC</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>Alertas para límites de explosividad</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span>Monitoreo perimetral y en áreas críticas</span>
+                                </div>
+                            </div>
+                            <a href="#contacto" class="btn btn-primary">Solicitar Cotización</a>
+                        </div>
+                        <div class="solution-image">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c6fe60a90247?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Industria Química">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Casos de Éxito -->
+    <section class="success-cases">
+        <div class="container">
+            <h2 class="section-title">Casos de <span class="highlight">Éxito</span></h2>
+            
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-header">
+                        <div class="case-logo">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                        <div class="case-info">
+                            <h3>Manufacturera Hidalguense</h3>
+                            <span>Sector Automotriz</span>
+                        </div>
+                    </div>
+                    <div class="case-stats">
+                        <div class="case-stat">
+                            <span class="stat-value">95%</span>
+                            <span class="stat-label">Reducción multas</span>
+                        </div>
+                        <div class="case-stat">
+                            <span class="stat-value">$2.8M</span>
+                            <span class="stat-label">Ahorro anual</span>
+                        </div>
+                    </div>
+                    <p class="case-description">
+                        Implementamos 15 estaciones de monitoreo que permitieron cumplir con NOM-025 y optimizar procesos de pintura.
+                    </p>
+                </div>
+
+                <div class="case-card">
+                    <div class="case-header">
+                        <div class="case-logo">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <div class="case-info">
+                            <h3>Química del Valle</h3>
+                            <span>Sector Químico</span>
+                        </div>
+                    </div>
+                    <div class="case-stats">
+                        <div class="case-stat">
+                            <span class="stat-value">100%</span>
+                            <span class="stat-label">Cumplimiento</span>
+                        </div>
+                        <div class="case-stat">
+                            <span class="stat-value">0</span>
+                            <span class="stat-label">Incidentes</span>
+                        </div>
+                    </div>
+                    <p class="case-description">
+                        Sistema de alerta temprana que previno 3 incidentes potenciales y aseguró certificación ISO 14001.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contacto" class="enterprise-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para Transformar tu Cumplimiento Ambiental?</h2>
+                <p>Únete a las empresas líderes en Hidalgo que ya están protegiendo su operación y maximizando su rentabilidad.</p>
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-calendar-check"></i>
+                        Agendar Demo Personalizada
+                    </a>
+                    <a href="precios.html" class="btn btn-secondary">
+                        <i class="fas fa-tags"></i>
+                        Ver Planes Empresariales
+                    </a>
+                </div>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Análisis de cumplimiento gratuito</span>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Implementación en 2 semanas</span>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-check"></i>
+                        <span>Soporte técnico 24/7</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNNy41IDExLjI1SDIyLjVWMTMuODc1SDI0LjM3NVYxOC43NUgyMi41VjIxLjM3NUg3LjVWMTguNzVINS42MjVWMTMuODc1SDcuNVYxMS4yNVoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE1IiBjeT0iMTYuMTI1IiByPSIyLjYyNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                        <span>Check Air HGO</span>
+                    </div>
+                    <p>Tecnología avanzada para un Hidalgo con aire más limpio.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="solucion.html">Solución</a></li>
+                        <li><a href="empresas.html">Para Empresas</a></li>
+                        <li><a href="hogares.html">Para Hogares</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +52 771 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> empresas@checkairhgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Hidalgo, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Check Air HGO. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="empresas-script.js"></script>
+
+    <!-- Script para manejar el menú hamburguesa y logout en empresas.html -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Scroll suave para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Manejar logout desde empresas.html
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('logout-btn')) {
+                    e.preventDefault();
+                    // Aquí llamarías a la función de logout de Firebase
+                    console.log('Cerrar sesión clickeado desde empresas.html');
+                    // Redirigir al index después de logout
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

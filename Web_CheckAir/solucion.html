@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Air HGO - Nuestra Solución Tecnológica</title>
+    <!-- Enlace al CSS exclusivo de esta página -->
+    <link rel="stylesheet" href="solucion-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/auth.js"></script>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNMTAgMTVIMzBWMTguNUgzMi41VjI1SDMwVjI4LjVIMTBWMjVINy41VjE4LjVIMTBWMTVaIiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjIxLjUiIHI9IjMuNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                <span>Check Air HGO</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="solucion.html" class="nav-link active">Solución</a>
+                </li>
+                <li class="nav-item">
+                    <a href="empresas.html" class="nav-link">Para Empresas</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hogares.html" class="nav-link">Para Hogares</a>
+                </li>
+                <li class="nav-item">
+                    <a href="precios.html" class="nav-link">Precios</a>
+                </li>
+                <li class="nav-item">
+                    <a href="nosotros.html" class="nav-link">Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contacto.html" class="nav-link">Contacto</a>
+                </li>
+                
+                <!-- Menú de Login/Usuario - ACTUALIZADO -->
+                <li class="nav-item" id="login-item">
+                    <a href="login.html" class="nav-link login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Acceder
+                    </a>
+                </li>
+
+                <li class="nav-item user-menu" id="user-item" style="display: none;">
+                    <a href="#" class="nav-link user-btn" id="user-link">
+                        <i class="fas fa-user"></i> <span id="username">Usuario</span> <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="perfil.html"><i class="fas fa-user-cog"></i> Mi Perfil</a>
+                        <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section para Solución CON IMAGEN -->
+    <section class="solution-hero">
+        <div class="container">
+            <div class="solution-hero-content">
+                <h1>Tecnología Avanzada para un <span class="highlight">Aire Más Limpio</span></h1>
+                <p class="hero-subtitle">
+                    Descubre cómo nuestra solución IoT revoluciona el monitoreo ambiental 
+                    con precisión industrial y transmisión en tiempo real.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#como-funciona" class="btn btn-primary">
+                        <i class="fas fa-play-circle"></i>
+                        Ver Cómo Funciona
+                    </a>
+                    <a href="#tecnologia" class="btn btn-secondary">
+                        <i class="fas fa-microchip"></i>
+                        Especificaciones Técnicas
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">≥90%</span>
+                        <span class="stat-label">Precisión</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">< 60s</span>
+                        <span class="stat-label">Tiempo Real</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3km</span>
+                        <span class="stat-label">Alcance</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Monitoreo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Cómo Funciona - PATRÓN ALTERNADO ESTRICTO CORREGIDO -->
+    <section id="como-funciona" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Así es Como <span class="highlight">Funciona</span> Nuestro Sistema</h2>
+            <p class="section-subtitle">Un ecosistema completo de hardware y software trabajando en armonía</p>
+
+            <div class="process-flow-with-images">
+                <!-- Paso 1 -->
+                <div class="process-step-img">
+                    <div class="step-content-img">
+                        <div class="step-header">
+                            <div class="step-number-img">1</div>
+                            <h3>Detección de Contaminantes</h3>
+                        </div>
+                        <p>Nuestros sensores de alta precisión monitorean continuamente PM2.5, PM10, CO2, NOx y gases inflamables con exactitud ≥90%.</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> Sensores electroquímicos</li>
+                            <li><i class="fas fa-check"></i> Calibración certificada</li>
+                            <li><i class="fas fa-check"></i> Tolerancia a condiciones extremas</li>
+                        </ul>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c6fe60a90247?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Sensores de calidad del aire">
+                        <div class="image-caption">Sensores de alta precisión</div>
+                    </div>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="process-step-img">
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Comunicación LoRa">
+                        <div class="image-caption">Antena LoRa de largo alcance</div>
+                    </div>
+                    <div class="step-content-img">
+                        <div class="step-header">
+                            <div class="step-number-img">2</div>
+                            <h3>Transmisión LoRa de Largo Alcance</h3>
+                        </div>
+                        <p>Los datos se transmiten de forma inalámbrica hasta 3km usando tecnología LoRa, ideal para zonas industriales extensas.</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> Alcance de 3km en campo abierto</li>
+                            <li><i class="fas fa-check"></i> Bajo consumo energético</li>
+                            <li><i class="fas fa-check"></i> Resistente a interferencias</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="process-step-img">
+                    <div class="step-content-img">
+                        <div class="step-header">
+                            <div class="step-number-img">3</div>
+                            <h3>Gateway y Procesamiento</h3>
+                        </div>
+                        <p>Las heltec V3 actúan como gateways receptores y transmiten los datos vía ESP-NOW para procesamiento local.</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> Comunicación ESP-NOW</li>
+                            <li><i class="fas fa-check"></i> Procesamiento en edge</li>
+                            <li><i class="fas fa-check"></i> Almacenamiento temporal</li>
+                        </ul>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25856cd23?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Gateway IoT">
+                        <div class="image-caption">Gateway Heltec V3</div>
+                    </div>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="process-step-img">
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1563013546-73cb13d8f12a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Conectividad 4G">
+                        <div class="image-caption">Conectividad celular 4G</div>
+                    </div>
+                    <div class="step-content-img">
+                        <div class="step-header">
+                            <div class="step-number-img">4</div>
+                            <h3>Conectividad a la Nube</h3>
+                        </div>
+                        <p>La placa Lillygo con tarjeta SIM transmite los datos al broker MQTT en la nube mediante conexión 4G/LTE.</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> Conexión celular 4G</li>
+                            <li><i class="fas fa-check"></i> Broker MQTT seguro</li>
+                            <li><i class="fas fa-check"></i> Encriptación end-to-end</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Paso 5 -->
+                <div class="process-step-img">
+                    <div class="step-content-img">
+                        <div class="step-header">
+                            <div class="step-number-img">5</div>
+                            <h3>Visualización en Dashboard</h3>
+                        </div>
+                        <p>Node-RED procesa los datos y los presenta en un dashboard intuitivo con alertas en tiempo real.</p>
+                        <ul class="step-features">
+                            <li><i class="fas fa-check"></i> Alertas tipo semáforo</li>
+                            <li><i class="fas fa-check"></i> Datos históricos</li>
+                            <li><i class="fas fa-check"></i> Acceso multiplataforma</li>
+                        </ul>
+                    </div>
+                    <div class="step-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Dashboard de monitoreo">
+                        <div class="image-caption">Dashboard en tiempo real</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagrama de Arquitectura -->
+    <!-- En tu archivo solucion.html, busca la sección de Arquitectura y reemplázala con este código: -->
+        <!-- Diagrama de Arquitectura 3D -->
+    <section class="architecture">
+        <div class="architecture-header">
+        <div class="container">
+            <h2 class="section-title">Arquitectura <span class="highlight">Tecnológica</span></h2>
+            <p class="section-subtitle">Una infraestructura robusta diseñada para confiabilidad y escalabilidad</p>
+        </div>
+    </div>
+    <div class="container">
+            <div class="architecture-diagram-3d">
+                <!-- Capa 1: Sensado -->
+                <div class="arch-layer-3d">
+                    <div class="layer-header">
+                        <div class="layer-icon">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div>
+                            <h3 class="layer-title-3d">Capa de Sensado</h3>
+                            <p class="layer-description">Recolección de datos ambientales en tiempo real con sensores de alta precisión</p>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-components-grid">
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <div class="component-name">Sensores MQ</div>
+                            <div class="component-desc">Gases inflamables y contaminantes</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div class="component-name">Sensores PM2.5/PM10</div>
+                            <div class="component-desc">Material particulado en suspensión</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-temperature-high"></i>
+                            </div>
+                            <div class="component-name">Sensores Ambientales</div>
+                            <div class="component-desc">Temperatura, humedad y presión</div>
+                        </div>
+                    </div>
+
+                    <div class="arch-specs">
+                        <div class="specs-title">
+                            <i class="fas fa-list-check"></i>
+                            Especificaciones Técnicas
+                        </div>
+                        <div class="specs-list-compact">
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Precisión</span>
+                                <span class="spec-value-compact">≥ 90%</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Frecuencia Muestreo</span>
+                                <span class="spec-value-compact">Cada 30 segundos</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Temperatura Operación</span>
+                                <span class="spec-value-compact">-20°C a 60°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conector 1 -->
+                <div class="arch-connector-3d">
+                    <div class="connector-line"></div>
+                    <div class="connector-label">Comunicación LoRa</div>
+                </div>
+
+                <!-- Capa 2: Comunicación -->
+                <div class="arch-layer-3d">
+                    <div class="layer-header">
+                        <div class="layer-icon">
+                            <i class="fas fa-satellite-dish"></i>
+                        </div>
+                        <div>
+                            <h3 class="layer-title-3d">Capa de Comunicación</h3>
+                            <p class="layer-description">Transmisión segura y eficiente de datos mediante tecnologías inalámbricas</p>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-components-grid">
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-broadcast-tower"></i>
+                            </div>
+                            <div class="component-name">Arduino + Heltec V3</div>
+                            <div class="component-desc">Procesamiento local inicial</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-signal"></i>
+                            </div>
+                            <div class="component-name">Transmisión LoRa</div>
+                            <div class="component-desc">Hasta 3km de alcance</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <div class="component-name">Comunicación ESP-NOW</div>
+                            <div class="component-desc">Entre dispositivos Heltec</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-sim-card"></i>
+                            </div>
+                            <div class="component-name">Lillygo + SIM 4G</div>
+                            <div class="component-desc">Conexión a internet celular</div>
+                        </div>
+                    </div>
+
+                    <div class="arch-specs">
+                        <div class="specs-title">
+                            <i class="fas fa-list-check"></i>
+                            Especificaciones de Comunicación
+                        </div>
+                        <div class="specs-list-compact">
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Alcance LoRa</span>
+                                <span class="spec-value-compact">3 km (campo abierto)</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Frecuencia</span>
+                                <span class="spec-value-compact">915 MHz</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Latencia</span>
+                                <span class="spec-value-compact">< 60 segundos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conector 2 -->
+                <div class="arch-connector-3d">
+                    <div class="connector-line"></div>
+                    <div class="connector-label">Protocolo MQTT + SSL</div>
+                </div>
+
+                <!-- Capa 3: Plataforma -->
+                <div class="arch-layer-3d">
+                    <div class="layer-header">
+                        <div class="layer-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div>
+                            <h3 class="layer-title-3d">Capa de Plataforma</h3>
+                            <p class="layer-description">Procesamiento, almacenamiento y gestión centralizada de datos</p>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-components-grid">
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="component-name">Broker MQTT</div>
+                            <div class="component-desc">Recepción centralizada de datos</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="component-name">Node-RED</div>
+                            <div class="component-desc">Procesamiento y lógica de negocio</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="component-name">Base de Datos</div>
+                            <div class="component-desc">Almacenamiento histórico</div>
+                        </div>
+                    </div>
+
+                    <div class="arch-specs">
+                        <div class="specs-title">
+                            <i class="fas fa-list-check"></i>
+                            Especificaciones de Plataforma
+                        </div>
+                        <div class="specs-list-compact">
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Disponibilidad</span>
+                                <span class="spec-value-compact">99% uptime</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Procesamiento</span>
+                                <span class="spec-value-compact">Tiempo real</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Retención Datos</span>
+                                <span class="spec-value-compact">2+ años</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conector 3 -->
+                <div class="arch-connector-3d">
+                    <div class="connector-line"></div>
+                    <div class="connector-label">API REST + WebSockets</div>
+                </div>
+
+                <!-- Capa 4: Aplicación -->
+                <div class="arch-layer-3d">
+                    <div class="layer-header">
+                        <div class="layer-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="layer-title-3d">Capa de Aplicación</h3>
+                            <p class="layer-description">Interfaces de usuario y sistemas de alerta para monitoreo en tiempo real</p>
+                        </div>
+                    </div>
+                    
+                    <div class="arch-components-grid">
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <div class="component-name">Dashboard Web</div>
+                            <div class="component-desc">Interfaz de monitoreo principal</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="component-name">Aplicación Móvil</div>
+                            <div class="component-desc">Acceso desde cualquier dispositivo</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="component-name">Sistema de Alertas</div>
+                            <div class="component-desc">Notificaciones en tiempo real</div>
+                        </div>
+                        <div class="arch-component-3d">
+                            <div class="component-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="component-name">Reportes Automáticos</div>
+                            <div class="component-desc">Análisis y estadísticas</div>
+                        </div>
+                    </div>
+
+                    <div class="arch-specs">
+                        <div class="specs-title">
+                            <i class="fas fa-list-check"></i>
+                            Especificaciones de Aplicación
+                        </div>
+                        <div class="specs-list-compact">
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Actualizaciones</span>
+                                <span class="spec-value-compact">Tiempo real</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Dispositivos Soportados</span>
+                                <span class="spec-value-compact">Web + Móvil</span>
+                            </div>
+                            <div class="spec-item-compact">
+                                <span class="spec-name-compact">Alertas</span>
+                                <span class="spec-value-compact">Email, SMS, Push</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especificaciones Técnicas -->
+    <section id="tecnologia" class="tech-specs">
+        <div class="container">
+            <h2 class="section-title">Especificaciones <span class="highlight">Técnicas</span></h2>
+            
+            <div class="specs-grid">
+                <div class="specs-category">
+                    <h3><i class="fas fa-wind"></i> Sensores</h3>
+                    <div class="specs-list">
+                        <div class="spec-item">
+                            <span class="spec-name">PM2.5 / PM10</span>
+                            <span class="spec-value">0-1000 μg/m³</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">CO2</span>
+                            <span class="spec-value">0-5000 ppm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">NOx</span>
+                            <span class="spec-value">0-20 ppm</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Gases Inflamables</span>
+                            <span class="spec-value">0-100% LEL</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Temperatura</span>
+                            <span class="spec-value">-40°C a 85°C</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Humedad</span>
+                            <span class="spec-value">0-100% RH</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specs-category">
+                    <h3><i class="fas fa-broadcast-tower"></i> Comunicación</h3>
+                    <div class="specs-list">
+                        <div class="spec-item">
+                            <span class="spec-name">Tecnología LoRa</span>
+                            <span class="spec-value">915 MHz</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Alcance Máximo</span>
+                            <span class="spec-value">3 km (campo abierto)</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">ESP-NOW</span>
+                            <span class="spec-value">Comunicación peer-to-peer</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Conectividad Celular</span>
+                            <span class="spec-value">4G/LTE</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Protocolo</span>
+                            <span class="spec-value">MQTT + SSL/TLS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specs-category">
+                    <h3><i class="fas fa-battery-full"></i> Energía & Hardware</h3>
+                    <div class="specs-list">
+                        <div class="spec-item">
+                            <span class="spec-name">Fuente de Energía</span>
+                            <span class="spec-value">Solar + Batería LiPo</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Autonomía</span>
+                            <span class="spec-value">72 horas sin sol</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Tiempo de Vida</span>
+                            <span class="spec-value">5+ años</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">Temperatura Operación</span>
+                            <span class="spec-value">-20°C a 60°C</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-name">IP Rating</span>
+                            <span class="spec-value">IP65 (Resistente al agua)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPIs y Métricas -->
+    <section class="kpis-section">
+        <div class="container">
+            <h2 class="section-title">Rendimiento y <span class="highlight">Confianza</span></h2>
+            
+            <div class="kpis-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="kpi-value">≥90%</div>
+                    <div class="kpi-label">Precisión en Mediciones</div>
+                    <p>Comparado con equipos certificados de referencia</p>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="kpi-value">< 60s</div>
+                    <div class="kpi-label">Latencia End-to-End</div>
+                    <p>Desde sensor hasta dashboard en tiempo real</p>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-signal"></i>
+                    </div>
+                    <div class="kpi-value">99%</div>
+                    <div class="kpi-label">Disponibilidad del Sistema</div>
+                    <p>Uptime mensual garantizado</p>
+                </div>
+                
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <div class="kpi-value">3 km</div>
+                    <div class="kpi-label">Alcance LoRa Efectivo</div>
+                    <p>Cobertura en entornos industriales</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para Implementar Nuestra Solución?</h2>
+                <p>Únete a las empresas que ya están monitoreando su impacto ambiental con tecnología de vanguardia.</p>
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-calendar-check"></i>
+                        Solicitar Demo Personalizada
+                    </a>
+                    <a href="precios.html" class="btn btn-secondary">
+                        <i class="fas fa-tags"></i>
+                        Ver Planes y Precios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNNy41IDExLjI1SDIyLjVWMTMuODc1SDI0LjM3NVYxOC43NUgyMi41VjIxLjM3NUg3LjVWMTguNzVINS42MjVWMTMuODc1SDcuNVYxMS4yNVoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE1IiBjeT0iMTYuMTI1IiByPSIyLjYyNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                        <span>Check Air HGO</span>
+                    </div>
+                    <p>Tecnología avanzada para un Hidalgo con aire más limpio.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="solucion.html">Solución</a></li>
+                        <li><a href="empresas.html">Para Empresas</a></li>
+                        <li><a href="hogares.html">Para Hogares</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +52 771 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@checkairhgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Hidalgo, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Check Air HGO. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Script para manejar el menú hamburguesa y logout en solucion.html -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Scroll suave para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Manejar logout desde solucion.html
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('logout-btn')) {
+                    e.preventDefault();
+                    // Aquí llamarías a la función de logout de Firebase
+                    console.log('Cerrar sesión clickeado desde solucion.html');
+                    // Redirigir al index después de logout
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

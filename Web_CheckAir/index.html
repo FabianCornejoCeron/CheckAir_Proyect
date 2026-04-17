@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Air HGO - Monitoreo Inteligente de Calidad del Aire</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNMTAgMTVIMzBWMTguNUgzMi41VjI1SDMwVjI4LjVIMTBWMjVINy41VjE4LjVIMTBWMTVaIiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjIxLjUiIHI9IjMuNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                <span>Check Air HGO</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#inicio" class="nav-link active">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="solucion.html" class="nav-link">Solución</a>
+                </li>
+                <li class="nav-item">
+                    <a href="empresas.html" class="nav-link">Para Empresas</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hogares.html" class="nav-link">Para Hogares</a>
+                </li>
+                <li class="nav-item">
+                    <a href="precios.html" class="nav-link">Precios</a>
+                </li>
+                <li class="nav-item">
+                    <a href="nosotros.html" class="nav-link">Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contacto.html" class="nav-link">Contacto</a>
+                </li>
+                
+                <!-- Menú de Login/Usuario -->
+                <li class="nav-item" id="login-item">
+                    <a href="login.html" class="nav-link login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Acceder
+                    </a>
+                </li>
+
+                <li class="nav-item user-menu" id="user-item" style="display: none;">
+                    <a href="#" class="nav-link user-btn" id="user-link">
+                        <i class="fas fa-user"></i> <span id="username">Usuario</span> <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="perfil.html"><i class="fas fa-user-cog"></i> Mi Perfil</a>
+                        <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Monitoreo Inteligente de 
+                    <span class="highlight">Calidad del Aire</span> 
+                    en Tiempo Real
+                </h1>
+                <p class="hero-subtitle">
+                    Protege tu salud y cumple con normativas ambientales. 
+                    Nuestra tecnología IoT monitorea contaminantes críticos 
+                    las 24 horas del día en el estado de Hidalgo.
+                </p>
+                <div class="hero-buttons">
+                    <a href="precios.html" class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i>
+                        Ver Planes Premium
+                    </a>
+                    <a href="solucion.html" class="btn btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        Ver Demo
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">99%</span>
+                        <span class="stat-label">Precisión</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Monitoreo</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">3km</span>
+                        <span class="stat-label">Cobertura</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-preview">
+                    <div class="dashboard-header">
+                        <div class="dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="dashboard-content">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-title">Calidad del Aire</span>
+                                <span class="metric-status good">Buena</span>
+                            </div>
+                            <div class="metric-value">85</div>
+                            <div class="metric-chart">
+                                <div class="chart-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-grid">
+                            <div class="mini-metric">
+                                <span>PM2.5</span>
+                                <span class="value">12 µg/m³</span>
+                            </div>
+                            <div class="mini-metric">
+                                <span>CO2</span>
+                                <span class="value">450 ppm</span>
+                            </div>
+                            <div class="mini-metric">
+                                <span>NOx</span>
+                                <span class="value">20 ppb</span>
+                            </div>
+                            <div class="mini-metric">
+                                <span>Temperatura</span>
+                                <span class="value">24°C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Tecnología de Vanguardia para un Aire Más Limpio</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>Comunicación LoRa</h3>
+                    <p>Transmisión de datos de larga distancia con bajo consumo energético hasta 3km de cobertura.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3>Tiempo Real</h3>
+                    <p>Actualizaciones instantáneas en tu dashboard con latencia menor a 60 segundos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Alertas Inteligentes</h3>
+                    <p>Sistema de semáforo que notifica cuando los niveles superan los límites seguros.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Plataforma Cloud</h3>
+                    <p>Acceso desde cualquier dispositivo con datos almacenados de forma segura en la nube.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿Listo para respirar tranquilo?</h2>
+                <p>Únete a las empresas y hogares que ya están protegiendo su salud y cumpliendo con normativas ambientales.</p>
+                <a href="contacto.html" class="btn btn-large">
+                    <i class="fas fa-calendar-check"></i>
+                    Agendar Demo Gratuita
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNNy41IDExLjI1SDIyLjVWMTMuODc1SDI0LjM3NVYxOC43NUgyMi41VjIxLjM3NUg3LjVWMTguNzVINS42MjVWMTMuODc1SDcuNVYxMS4yNVoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE1IiBjeT0iMTYuMTI1IiByPSIyLjYyNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                        <span>Check Air HGO</span>
+                    </div>
+                    <p>Tecnología avanzada para un Hidalgo con aire más limpio.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="solucion.html">Solución</a></li>
+                        <li><a href="empresas.html">Para Empresas</a></li>
+                        <li><a href="hogares.html">Para Hogares</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +52 771 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@checkairhgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Hidalgo, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Check Air HGO. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    
+    <script>
+        // Script para el menú hamburguesa
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Scroll suave para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Manejar logout desde el index.html
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('logout-btn')) {
+                    e.preventDefault();
+                    // Aquí llamarías a la función de logout de Firebase
+                    console.log('Cerrar sesión clickeado');
+                    // Redirigir al index después de logout
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+    <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js")
+      .then(() => console.log("Service Worker registrado"));
+  }
+</script>
+
+</body>
+</html>

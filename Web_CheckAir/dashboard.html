@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Check Air HGO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Estilos específicos para el dashboard */
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 120px 0 40px;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .dashboard-title p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .time-filter {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 4px;
+            backdrop-filter: blur(10px);
+        }
+
+        .time-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: var(--white);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .time-btn:hover {
+            opacity: 1;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .time-btn.active {
+            background: var(--white);
+            color: var(--primary-color);
+            opacity: 1;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            padding: 2rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-unit {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-left: 4px;
+        }
+
+        .stat-trend {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-trend.up {
+            background: #FED7D7;
+            color: #C53030;
+        }
+
+        .stat-trend.down {
+            background: #C6F6D5;
+            color: #276749;
+        }
+
+        .stat-trend.stable {
+            background: #E2E8F0;
+            color: #4A5568;
+        }
+
+        /* Charts Section */
+        .charts-section {
+            padding: 3rem 0;
+            background: var(--bg-light);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-header h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .chart-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .chart-status.good {
+            background: #C6F6D5;
+            color: #276749;
+        }
+
+        .chart-status.moderate {
+            background: #FEFCBF;
+            color: #744210;
+        }
+
+        .chart-status.bad {
+            background: #FED7D7;
+            color: #C53030;
+        }
+
+        .chart-period {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .legend-item {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        .chart-card.full-width .chart-container {
+            height: 400px;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 3rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+        }
+
+        .map-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E0 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .map-placeholder p {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .sensor-list {
+            padding: 2rem;
+            background: var(--bg-light);
+        }
+
+        .sensor-list h4 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .sensor-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+
+        .sensor-status {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .sensor-status.online {
+            background: #48BB78;
+        }
+
+        .sensor-status.offline {
+            background: #E53E3E;
+        }
+
+        .sensor-name {
+            flex: 1;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .sensor-value {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Responsive Design para Dashboard */
+        @media screen and (max-width: 968px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .dashboard-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .time-filter {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .dashboard-title h1 {
+                font-size: 2rem;
+            }
+            
+            .time-btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .stat-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNMTAgMTVIMzBWMTguNUgzMi41VjI1SDMwVjI4LjVIMTBWMjVINy41VjE4LjVIMTBWMTVaIiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjIxLjUiIHI9IjMuNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                <span>Check Air HGO</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                </li>
+                <li class="nav-item user-menu" id="user-item">
+                    <a href="#" class="nav-link user-btn" id="user-link">
+                        <i class="fas fa-user"></i> <span id="username">Usuario</span> <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="perfil.html"><i class="fas fa-user-cog"></i> Mi Perfil</a>
+                        <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-title">
+                <h1>Dashboard de Calidad del Aire</h1>
+                <p>Monitoreo en tiempo real - Estado de Hidalgo</p>
+            </div>
+            <div class="dashboard-actions">
+                <div class="time-filter">
+                    <button class="time-btn active" data-time="1h">1 Hora</button>
+                    <button class="time-btn" data-time="5h">5 Horas</button>
+                    <button class="time-btn" data-time="12h">12 Horas</button>
+                    <button class="time-btn" data-time="1d">1 Día</button>
+                    <button class="time-btn" data-time="1w">1 Semana</button>
+                    <button class="time-btn" data-time="historical">Histórico</button>
+                </div>
+                <button class="btn btn-primary" id="refresh-btn">
+                    <i class="fas fa-sync-alt"></i> Actualizar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Overview -->
+    <section class="stats-overview">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>PM2.5</h3>
+                        <span class="stat-value" id="pm25-value">--</span>
+                        <span class="stat-unit">µg/m³</span>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 12%
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-smog"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>PM10</h3>
+                        <span class="stat-value" id="pm10-value">--</span>
+                        <span class="stat-unit">µg/m³</span>
+                        <div class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> 5%
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>CO2</h3>
+                        <span class="stat-value" id="co2-value">--</span>
+                        <span class="stat-unit">ppm</span>
+                        <div class="stat-trend stable">
+                            <i class="fas fa-minus"></i> 0%
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>NOx</h3>
+                        <span class="stat-value" id="nox-value">--</span>
+                        <span class="stat-unit">ppb</span>
+                        <div class="stat-trend up">
+                            <i class="fas fa-arrow-up"></i> 8%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+        <div class="container">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Calidad del Aire - Tiempo Real</h3>
+                        <span class="chart-status good">Buena</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="airQualityChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Contaminantes Principales</h3>
+                        <span class="chart-period" id="chart-period">Última hora</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pollutantsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3>Tendencias Históricas</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #00B0C6"></i> PM2.5</span>
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #FF6B35"></i> PM10</span>
+                            <span class="legend-item"><i class="fas fa-circle" style="color: #2D3748"></i> CO2</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Ubicación de Sensores</h2>
+                <p>Monitores desplegados en el estado de Hidalgo</p>
+            </div>
+            <!-- Reemplaza todo el bloque "map-container" actual con esto: -->
+<div class="map-container">
+    <!-- Mapa de Google -->
+    <!-- En la sección del mapa, reemplaza el map-placeholder con esto: -->
+<div class="map-embed">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.297560895252!2d-99.22538812542146!3d20.204952415564232!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d3d66879fea89d%3A0xdd896a66614b30fb!2sITSOEH!5e0!3m2!1ses-419!2smx!4v1763595736035!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+    
+    <!-- Lista de sensores (la que ya tienes) -->
+    <div class="sensor-list">
+        <h4>Sensores Activos - ITSOEH</h4>
+        <div class="sensor-item">
+            <div class="sensor-status online"></div>
+            <span class="sensor-name">Sensor Laboratorio A</span>
+            <span class="sensor-value">78 AQI</span>
+        </div>
+        <div class="sensor-item">
+            <div class="sensor-status online"></div>
+            <span class="sensor-name">Sensor Entrada Principal</span>
+            <span class="sensor-value">85 AQI</span>
+        </div>  
+        <div class="sensor-item">
+            <div class="sensor-status online"></div>
+            <span class="sensor-name">Sensor Área Industrial</span>
+            <span class="sensor-value">92 AQI</span>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNNy41IDExLjI1SDIyLjVWMTMuODc1SDI0LjM3NVYxOC43NUgyMi41VjIxLjM3NUg3LjVWMTguNzVINS42MjVWMTMuODc1SDcuNVYxMS4yNVoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE1IiBjeT0iMTYuMTI1IiByPSIyLjYyNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                        <span>Check Air HGO</span>
+                    </div>
+                    <p>Tecnología avanzada para un Hidalgo con aire más limpio.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="solucion.html">Solución</a></li>
+                        <li><a href="empresas.html">Para Empresas</a></li>
+                        <li><a href="hogares.html">Para Hogares</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +52 771 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@checkairhgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Hidalgo, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Check Air HGO. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script>
+        // Dashboard functionality
+        class Dashboard {
+            constructor() {
+                this.currentTimeRange = '1h';
+                this.charts = {};
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.initializeCharts();
+                this.loadData();
+                this.setupNavigation();
+            }
+
+            setupEventListeners() {
+                // Time filter buttons
+                document.querySelectorAll('.time-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.setTimeRange(e.target.dataset.time);
+                    });
+                });
+
+                // Refresh button
+                document.getElementById('refresh-btn').addEventListener('click', () => {
+                    this.loadData();
+                });
+
+                // Navigation
+                const hamburger = document.querySelector('.hamburger');
+                const navMenu = document.querySelector('.nav-menu');
+                
+                if (hamburger) {
+                    hamburger.addEventListener('click', () => {
+                        hamburger.classList.toggle('active');
+                        navMenu.classList.toggle('active');
+                    });
+                }
+
+                // Close menu when clicking on links
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                    });
+                });
+
+                // Logout
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('logout-btn')) {
+                        e.preventDefault();
+                        // Aquí llamarías a tu función de logout de Firebase
+                        console.log('Cerrando sesión...');
+                        window.location.href = 'index.html';
+                    }
+                });
+            }
+
+            setupNavigation() {
+                // Smooth scrolling
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+            }
+
+            setTimeRange(range) {
+                this.currentTimeRange = range;
+                
+                // Update active button
+                document.querySelectorAll('.time-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector(`[data-time="${range}"]`).classList.add('active');
+
+                // Update chart period text
+                const periodText = this.getPeriodText(range);
+                document.getElementById('chart-period').textContent = periodText;
+
+                // Reload data with new time range
+                this.loadData();
+            }
+
+            getPeriodText(range) {
+                const periods = {
+                    '1h': 'Última hora',
+                    '5h': 'Últimas 5 horas',
+                    '12h': 'Últimas 12 horas',
+                    '1d': 'Último día',
+                    '1w': 'Última semana',
+                    'historical': 'Datos históricos'
+                };
+                return periods[range] || 'Período actual';
+            }
+
+            initializeCharts() {
+                // Air Quality Chart
+                const airQualityCtx = document.getElementById('airQualityChart').getContext('2d');
+                this.charts.airQuality = new Chart(airQualityCtx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Calidad del Aire',
+                            data: [],
+                            borderColor: '#00B0C6',
+                            backgroundColor: 'rgba(0, 176, 198, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.1)'
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + ' AQI';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Pollutants Chart
+                const pollutantsCtx = document.getElementById('pollutantsChart').getContext('2d');
+                this.charts.pollutants = new Chart(pollutantsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['PM2.5', 'PM10', 'CO2', 'NOx'],
+                        datasets: [{
+                            label: 'Niveles',
+                            data: [0, 0, 0, 0],
+                            backgroundColor: [
+                                '#00B0C6',
+                                '#FF6B35',
+                                '#2D3748',
+                                '#48BB78'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.1)'
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Trends Chart
+                const trendsCtx = document.getElementById('trendsChart').getContext('2d');
+                this.charts.trends = new Chart(trendsCtx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [
+                            {
+                                label: 'PM2.5',
+                                data: [],
+                                borderColor: '#00B0C6',
+                                backgroundColor: 'rgba(0, 176, 198, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.4
+                            },
+                            {
+                                label: 'PM10',
+                                data: [],
+                                borderColor: '#FF6B35',
+                                backgroundColor: 'rgba(255, 107, 53, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.4
+                            },
+                            {
+                                label: 'CO2',
+                                data: [],
+                                borderColor: '#2D3748',
+                                backgroundColor: 'rgba(45, 55, 72, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.1)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            async loadData() {
+                try {
+                    // Mostrar loading
+                    this.showLoading(true);
+                    
+                    // Simular carga de datos (aquí conectarías con tu backend)
+                    const data = await this.fetchDataFromBackend();
+                    this.updateDashboard(data);
+                    
+                    // Ocultar loading
+                    this.showLoading(false);
+                } catch (error) {
+                    console.error('Error loading dashboard data:', error);
+                    this.showLoading(false);
+                }
+            }
+
+            showLoading(show) {
+                const refreshBtn = document.getElementById('refresh-btn');
+                if (show) {
+                    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Cargando...';
+                    refreshBtn.disabled = true;
+                } else {
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Actualizar';
+                    refreshBtn.disabled = false;
+                }
+            }
+
+            async fetchDataFromBackend() {
+                // Simular llamada a la API
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        // Datos de ejemplo - reemplazar con llamada real a tu backend
+                        resolve({
+                            pm25: Math.floor(Math.random() * 50) + 10,
+                            pm10: Math.floor(Math.random() * 80) + 20,
+                            co2: Math.floor(Math.random() * 400) + 400,
+                            nox: Math.floor(Math.random() * 30) + 10,
+                            airQuality: Array.from({length: 12}, () => Math.floor(Math.random() * 40) + 60),
+                            pollutants: [
+                                Math.floor(Math.random() * 50) + 10,
+                                Math.floor(Math.random() * 80) + 20,
+                                Math.floor(Math.random() * 400) + 400,
+                                Math.floor(Math.random() * 30) + 10
+                            ],
+                            trends: {
+                                pm25: Array.from({length: 24}, () => Math.floor(Math.random() * 50) + 10),
+                                pm10: Array.from({length: 24}, () => Math.floor(Math.random() * 80) + 20),
+                                co2: Array.from({length: 24}, () => Math.floor(Math.random() * 400) + 400)
+                            }
+                        });
+                    }, 1500);
+                });
+            }
+
+            updateDashboard(data) {
+                // Actualizar valores de las tarjetas
+                document.getElementById('pm25-value').textContent = data.pm25;
+                document.getElementById('pm10-value').textContent = data.pm10;
+                document.getElementById('co2-value').textContent = data.co2;
+                document.getElementById('nox-value').textContent = data.nox;
+
+                // Actualizar estado de calidad del aire
+                const avgQuality = data.airQuality.reduce((a, b) => a + b, 0) / data.airQuality.length;
+                const statusElement = document.querySelector('.chart-status');
+                if (avgQuality >= 80) {
+                    statusElement.className = 'chart-status good';
+                    statusElement.textContent = 'Excelente';
+                } else if (avgQuality >= 60) {
+                    statusElement.className = 'chart-status good';
+                    statusElement.textContent = 'Buena';
+                } else if (avgQuality >= 40) {
+                    statusElement.className = 'chart-status moderate';
+                    statusElement.textContent = 'Moderada';
+                } else {
+                    statusElement.className = 'chart-status bad';
+                    statusElement.textContent = 'Mala';
+                }
+
+                // Actualizar gráficos
+                this.updateCharts(data);
+            }
+
+            updateCharts(data) {
+                // Actualizar gráfico de calidad del aire
+                const timeLabels = this.generateTimeLabels(this.currentTimeRange);
+                this.charts.airQuality.data.labels = timeLabels;
+                this.charts.airQuality.data.datasets[0].data = data.airQuality;
+                this.charts.airQuality.update();
+
+                // Actualizar gráfico de contaminantes
+                this.charts.pollutants.data.datasets[0].data = data.pollutants;
+                this.charts.pollutants.update();
+
+                // Actualizar gráfico de tendencias
+                this.charts.trends.data.labels = timeLabels;
+                this.charts.trends.data.datasets[0].data = data.trends.pm25;
+                this.charts.trends.data.datasets[1].data = data.trends.pm10;
+                this.charts.trends.data.datasets[2].data = data.trends.co2;
+                this.charts.trends.update();
+            }
+
+            generateTimeLabels(range) {
+                const now = new Date();
+                const labels = [];
+                let points = 12;
+
+                switch(range) {
+                    case '1h':
+                        points = 12; // 5 minutos por punto
+                        break;
+                    case '5h':
+                        points = 10; // 30 minutos por punto
+                        break;
+                    case '12h':
+                        points = 12; // 1 hora por punto
+                        break;
+                    case '1d':
+                        points = 24; // 1 hora por punto
+                        break;
+                    case '1w':
+                        points = 7; // 1 día por punto
+                        break;
+                    case 'historical':
+                        points = 30; // 1 día por punto (1 mes)
+                        break;
+                }
+
+                for (let i = points - 1; i >= 0; i--) {
+                    const time = new Date(now);
+                    switch(range) {
+                        case '1h':
+                            time.setMinutes(now.getMinutes() - (i * 5));
+                            labels.push(time.toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit'}));
+                            break;
+                        case '5h':
+                            time.setMinutes(now.getMinutes() - (i * 30));
+                            labels.push(time.toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit'}));
+                            break;
+                        case '12h':
+                            time.setHours(now.getHours() - i);
+                            labels.push(time.toLocaleTimeString('es-MX', {hour: '2-digit'}));
+                            break;
+                        case '1d':
+                            time.setHours(now.getHours() - i);
+                            labels.push(time.toLocaleTimeString('es-MX', {hour: '2-digit'}));
+                            break;
+                        case '1w':
+                            time.setDate(now.getDate() - i);
+                            labels.push(time.toLocaleDateString('es-MX', {weekday: 'short'}));
+                            break;
+                        case 'historical':
+                            time.setDate(now.getDate() - i);
+                            labels.push(time.toLocaleDateString('es-MX', {month: 'short', day: 'numeric'}));
+                            break;
+                    }
+                }
+
+                return labels;
+            }
+        }
+
+        // Inicializar dashboard cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            new Dashboard();
+        });
+    </script>
+</body>
+</html>

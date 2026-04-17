@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precios y Planes - Check Air HGO | Planes para Empresas y Hogares</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="precios.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<script type="module" src="js/firebase-config.js"></script>
+<script type="module" src="js/auth.js"></script>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNMTAgMTVIMzBWMTguNUgzMi41VjI1SDMwVjI4LjVIMTBWMjVINy41VjE4LjVIMTBWMTVaIiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjIxLjUiIHI9IjMuNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                <span>Check Air HGO</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="solucion.html" class="nav-link">Solución</a>
+                </li>
+                <li class="nav-item">
+                    <a href="empresas.html" class="nav-link">Para Empresas</a>
+                </li>
+                <li class="nav-item">
+                    <a href="hogares.html" class="nav-link">Para Hogares</a>
+                </li>
+                <li class="nav-item">
+                    <a href="precios.html" class="nav-link active">Precios</a>
+                </li>
+                <li class="nav-item">
+                    <a href="nosotros.html" class="nav-link">Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contacto.html" class="nav-link">Contacto</a>
+                </li>
+                
+                <!-- Menú de Login/Usuario - Mismo que index.html -->
+                <li class="nav-item" id="login-item">
+                    <a href="login.html" class="nav-link login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Acceder
+                    </a>
+                </li>
+
+                <li class="nav-item user-menu" id="user-item" style="display: none;">
+                    <a href="#" class="nav-link user-btn" id="user-link">
+                        <i class="fas fa-user"></i> <span id="username">Usuario</span> <i class="fas fa-caret-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="perfil.html"><i class="fas fa-user-cog"></i> Mi Perfil</a>
+                        <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- El resto de tu código de precios.html se mantiene igual -->
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Tu Carrito de Compras</h3>
+            <button class="cart-close" id="cartClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Tu carrito está vacío</p>
+                <a href="#hogares-plans" class="btn btn-outline">Ver Planes</a>
+            </div>
+        </div>
+        
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <div class="cart-totals">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">$0</span>
+                </div>
+                <div class="total-row">
+                    <span>IVA (16%):</span>
+                    <span id="cartTax">$0</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0</span>
+                </div>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn btn-primary btn-block" id="checkoutBtn">
+                    <i class="fas fa-lock"></i>
+                    Proceder al Pago
+                </button>
+                <button class="btn btn-outline btn-block" id="continueShopping">
+                    Seguir Comprando
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Floating Button -->
+    <div class="cart-floating" id="cartFloating">
+        <button class="cart-btn" id="cartToggle">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3>Finalizar Compra</h3>
+                <button class="payment-close" id="paymentClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="payment-body">
+                <!-- Resumen del pedido -->
+                <div class="order-summary">
+                    <h4>Resumen de tu Pedido</h4>
+                    <div id="orderItems"></div>
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="orderSubtotal">$0</span>
+                        </div>
+                        <div class="total-row">
+                            <span>IVA (16%):</span>
+                            <span id="orderTax">$0</span>
+                        </div>
+                        <div class="total-row grand-total">
+                            <span>Total:</span>
+                            <span id="orderTotal">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Términos y condiciones -->
+                <div class="terms-section">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agreeTerms">
+                        <span class="checkmark"></span>
+                        Acepto los <a href="#" target="_blank">Términos y Condiciones</a> y la <a href="#" target="_blank">Política de Privacidad</a>
+                    </label>
+                </div>
+
+                <!-- Métodos de pago -->
+                <div class="payment-methods">
+                    <h4>Selecciona Método de Pago</h4>
+                    
+                    <div class="method-options">
+                        <div class="method-option active" data-method="paypal">
+                            <div class="method-header">
+                                <i class="fab fa-paypal"></i>
+                                <span>PayPal</span>
+                            </div>
+                            <p>Paga de forma segura con PayPal</p>
+                        </div>
+                        
+                        <div class="method-option" data-method="transfer">
+                            <div class="method-header">
+                                <i class="fas fa-university"></i>
+                                <span>Transferencia Bancaria</span>
+                            </div>
+                            <p>Transferencia bancaria directa</p>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor de PayPal -->
+                    <div class="payment-details" id="paypalSection">
+                        <div id="paypal-button-container"></div>
+                    </div>
+
+                    <!-- Detalles de transferencia -->
+                    <div class="payment-details" id="transferSection" style="display: none;">
+                        <div class="transfer-info">
+                            <h5>Datos Bancarios</h5>
+                            <div class="bank-details">
+                                <p><strong>Banco:</strong> BBVA</p>
+                                <p><strong>Beneficiario:</strong> Check Air HGO S.A. de C.V.</p>
+                                <p><strong>CLABE:</strong> 0123 4567 8901 2345 67</p>
+                                <p><strong>Cuenta:</strong> 0123 4567 8901</p>
+                                <p><strong>RFC:</strong> CAH250101XXX</p>
+                            </div>
+                            <p class="transfer-note">
+                                Una vez realizado el pago, envía tu comprobante a 
+                                <strong>pagos@checkairhgo.com</strong> con tu número de orden.
+                            </p>
+                        </div>
+                        <button class="btn btn-primary" id="confirmTransfer">
+                            <i class="fas fa-check"></i>
+                            Confirmar Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-overlay" id="paymentOverlay"></div>
+
+    <!-- Hero Section para Precios -->
+    <section class="precios-hero">
+        <div class="container">
+            <div class="precios-hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Planes que se Adaptan a 
+                        <span class="highlight">Tus Necesidades</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Desde monitoreo básico gratuito hasta soluciones empresariales completas. 
+                        Elige el plan perfecto para proteger lo que más importa.
+                    </p>
+                    
+                    <div class="plan-toggle">
+                        <button class="toggle-btn active" data-plan="mensual">Pago Mensual</button>
+                        <button class="toggle-btn" data-plan="anual">Pago Anual <span class="save-badge">Ahorra 20%</span></button>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="number">500+</span>
+                            <span class="label">Clientes Satisfechos</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">99.9%</span>
+                            <span class="label">Uptime Garantizado</span>
+                        </div>
+                        <div class="stat">
+                            <span class="number">24/7</span>
+                            <span class="label">Soporte Técnico</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="pricing-visual">
+                        <div class="visual-card">
+                            <div class="card-header">
+                                <h3>Más Popular</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="plan-name">Premium Hogar</div>
+                                <div class="price">
+                                    <span class="currency">$</span>
+                                    <span class="amount">299</span>
+                                    <span class="period">/mes</span>
+                                </div>
+                                <div class="features">
+                                    <div class="feature">
+                                        <i class="fas fa-check"></i>
+                                        <span>Dispositivo IoT incluido</span>
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-check"></i>
+                                        <span>Alertas en tiempo real</span>
+                                    </div>
+                                    <div class="feature">
+                                        <i class="fas fa-check"></i>
+                                        <span>Dashboard personalizado</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary add-to-cart"
+                                        data-plan="premium-hogar"
+                                        data-name="Premium Hogar" 
+                                        data-price="299"
+                                        data-type="subscription"
+                                        data-billing="monthly"
+                                        data-description="Protección completa para tu hogar y familia - Incluye dispositivo IoT">
+                                    <i class="fas fa-cart-plus"></i>
+                                    Agregar al Carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Planes para Hogares -->
+    <section class="hogares-plans" id="hogares-plans">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Planes para Hogares</h2>
+                <p class="section-subtitle">Protección completa para tu familia y tu hogar</p>
+            </div>
+
+            <div class="plans-grid">
+                <!-- Tus planes para hogares aquí (se mantienen igual) -->
+                <div class="plan-card">
+                    <div class="plan-badge">Gratis</div>
+                    <div class="plan-header">
+                        <h3>Básico</h3>
+                        <div class="price-container">
+                            <div class="price mensual active">
+                                <span class="amount">$0</span>
+                                <span class="period">/siempre</span>
+                            </div>
+                        </div>
+                        <p class="plan-description">Acceso básico a datos de calidad del aire en tu zona</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Datos de calidad del aire en tu área</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Alertas generales de contaminación</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dashboard público básico</span>
+                        </div>
+                        <div class="feature disabled">
+                            <i class="fas fa-times"></i>
+                            <span>Monitoreo en tiempo real de tu hogar</span>
+                        </div>
+                        <div class="feature disabled">
+                            <i class="fas fa-times"></i>
+                            <span>Alertas personalizadas</span>
+                        </div>
+                        <div class="feature disabled">
+                            <i class="fas fa-times"></i>
+                            <span>Datos históricos</span>
+                        </div>
+                        <div class="feature disabled">
+                            <i class="fas fa-times"></i>
+                            <span>Soporte prioritario</span>
+                        </div>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="registro.html" class="btn btn-outline">Comenzar Gratis</a>
+                    </div>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="plan-badge">Más Popular</div>
+                    <div class="plan-header">
+                        <h3>Premium Hogar</h3>
+                        <div class="price-container">
+                            <div class="price mensual active">
+                                <span class="amount">$299</span>
+                                <span class="period">/mes</span>
+                            </div>
+                            <div class="price anual">
+                                <span class="amount">$239</span>
+                                <span class="period">/mes</span>
+                                <span class="billing">Facturado anualmente</span>
+                            </div>
+                        </div>
+                        <p class="plan-description">Protección completa para tu hogar y familia</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span><strong>Dispositivo IoT de monitoreo incluido</strong></span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Alertas en tiempo real en tu celular</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dashboard personalizado de tu hogar</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Recomendaciones personalizadas</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Datos históricos y reportes</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Soporte prioritario 24/7</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Acceso a app móvil premium</span>
+                        </div>
+                    </div>
+                    <div class="plan-footer">
+                        <button class="btn btn-primary add-to-cart"
+                                data-plan="premium-hogar"
+                                data-name="Premium Hogar" 
+                                data-price="299"
+                                data-type="subscription"
+                                data-billing="monthly"
+                                data-description="Protección completa para tu hogar y familia - Incluye dispositivo IoT">
+                            <i class="fas fa-cart-plus"></i>
+                            Proteger Mi Hogar
+                        </button>
+                        <p class="trial-text">14 días de prueba gratuita</p>
+                    </div>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-badge">Completo</div>
+                    <div class="plan-header">
+                        <h3>Premium Plus</h3>
+                        <div class="price-container">
+                            <div class="price mensual active">
+                                <span class="amount">$499</span>
+                                <span class="period">/mes</span>
+                            </div>
+                            <div class="price anual">
+                                <span class="amount">$399</span>
+                                <span class="period">/mes</span>
+                                <span class="billing">Facturado anualmente</span>
+                            </div>
+                        </div>
+                        <p class="plan-description">Máxima protección para hogares exigentes</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span><strong>2 dispositivos IoT de monitoreo</strong></span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Alertas por SMS y WhatsApp</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Análisis avanzado de patrones</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Integración con asistentes de voz</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Reportes médicos personalizados</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Soporte premium 24/7</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Backup de energía solar incluido</span>
+                        </div>
+                    </div>
+                    <div class="plan-footer">
+                        <button class="btn btn-outline add-to-cart"
+                                data-plan="premium-plus"
+                                data-name="Premium Plus" 
+                                data-price="499"
+                                data-type="subscription"
+                                data-billing="monthly"
+                                data-description="Máxima protección para hogares exigentes - 2 dispositivos IoT">
+                            <i class="fas fa-cart-plus"></i>
+                            Máxima Protección
+                        </button>
+                        <p class="trial-text">14 días de prueba gratuita</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Planes para Empresas -->
+    <section class="empresas-plans">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Soluciones para Empresas</h2>
+                <p class="section-subtitle">Planes empresariales con descuentos por volumen y características avanzadas</p>
+            </div>
+
+            <div class="enterprise-plans">
+                <!-- Tus planes empresariales aquí (se mantienen igual) -->
+                <div class="enterprise-plan">
+                    <div class="plan-header">
+                        <h3>Startup</h3>
+                        <div class="price">
+                            <span class="amount">$799</span>
+                            <span class="period">/mes</span>
+                        </div>
+                        <p class="plan-description">Ideal para pequeñas empresas y startups</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Hasta 3 dispositivos IoT</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dashboard empresarial básico</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Alertas por email y app</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Reportes de cumplimiento básico</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Soporte estándar</span>
+                        </div>
+                    </div>
+                    <div class="plan-footer">
+                        <button class="btn btn-outline add-to-cart"
+                                data-plan="startup"
+                                data-name="Plan Startup" 
+                                data-price="799"
+                                data-type="subscription"
+                                data-billing="monthly"
+                                data-description="Ideal para pequeñas empresas y startups - Hasta 3 dispositivos">
+                            <i class="fas fa-cart-plus"></i>
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="enterprise-plan featured">
+                    <div class="plan-badge">Recomendado</div>
+                    <div class="plan-header">
+                        <h3>Business</h3>
+                        <div class="price">
+                            <span class="amount">$1,499</span>
+                            <span class="period">/mes</span>
+                        </div>
+                        <p class="plan-description">Para empresas medianas con múltiples ubicaciones</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Hasta 10 dispositivos IoT</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dashboard empresarial avanzado</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Alertas multi-usuario</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Reportes de cumplimiento NOM</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>API para integraciones</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Soporte prioritario</span>
+                        </div>
+                    </div>
+                    <div class="plan-footer">
+                        <button class="btn btn-primary add-to-cart"
+                                data-plan="business"
+                                data-name="Plan Business" 
+                                data-price="1499"
+                                data-type="subscription"
+                                data-billing="monthly"
+                                data-description="Para empresas medianas con múltiples ubicaciones - Hasta 10 dispositivos">
+                            <i class="fas fa-cart-plus"></i>
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <div class="enterprise-plan">
+                    <div class="plan-header">
+                        <h3>Enterprise</h3>
+                        <div class="price">
+                            <span class="amount">Personalizado</span>
+                        </div>
+                        <p class="plan-description">Solución completa para grandes corporativos</p>
+                    </div>
+                    <div class="plan-features">
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dispositivos IoT ilimitados</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Dashboard corporativo personalizado</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Alertas y reportes avanzados</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Cumplimiento normativo completo</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Integración con sistemas existentes</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Soporte dedicado 24/7</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check"></i>
+                            <span>Entrenamiento y capacitación</span>
+                        </div>
+                    </div>
+                    <div class="plan-footer">
+                        <a href="contacto.html?plan=enterprise" class="btn btn-outline">Contactar Ventas</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="enterprise-features">
+                <h3>Características Enterprise Incluidas:</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Cumplimiento NOM-172-SEMARNAT-2019</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reportes ejecutivos personalizados</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>App móvil empresarial</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-database"></i>
+                        <span>Almacenamiento de datos ilimitado</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-sync"></i>
+                        <span>Sincronización en tiempo real</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-lock"></i>
+                        <span>Seguridad empresarial avanzada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Comparación -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Comparación de Planes</h2>
+                <p class="section-subtitle">Encuentra el plan perfecto comparando todas las características</p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="table-header">
+                    <div class="feature-column">Características</div>
+                    <div class="plan-column">
+                        <div class="plan-name">Básico</div>
+                        <div class="plan-price">Gratis</div>
+                    </div>
+                    <div class="plan-column featured">
+                        <div class="plan-name">Premium Hogar</div>
+                        <div class="plan-price">$299/mes</div>
+                    </div>
+                    <div class="plan-column">
+                        <div class="plan-name">Premium Plus</div>
+                        <div class="plan-price">$499/mes</div>
+                    </div>
+                    <div class="plan-column">
+                        <div class="plan-name">Business</div>
+                        <div class="plan-price">$1,499/mes</div>
+                    </div>
+                </div>
+
+                <div class="table-body">
+                    <!-- Dispositivos -->
+                    <div class="table-category">
+                        <div class="category-name">Dispositivos IoT</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Dispositivo de monitoreo incluido</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> 1</div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> 2</div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> 10</div>
+                    </div>
+
+                    <!-- Monitoreo -->
+                    <div class="table-category">
+                        <div class="category-name">Monitoreo y Alertas</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Datos en tiempo real</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Alertas por app móvil</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Alertas por SMS/WhatsApp</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                    </div>
+
+                    <!-- Dashboard -->
+                    <div class="table-category">
+                        <div class="category-name">Dashboard y Reportes</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Dashboard personalizado</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Datos históricos</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> 6 meses</div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> 2 años</div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> Ilimitado</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Reportes de cumplimiento</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                    </div>
+
+                    <!-- Soporte -->
+                    <div class="table-category">
+                        <div class="category-name">Soporte y Seguridad</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Soporte por email</div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">Soporte prioritario 24/7</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i></div>
+                    </div>
+                    <div class="table-row">
+                        <div class="feature-name">SLA garantizado</div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-times"></i></div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> 99.5%</div>
+                        <div class="plan-feature"><i class="fas fa-check"></i> 99.9%</div>
+                    </div>
+                </div>
+
+                <div class="table-footer">
+                    <div class="feature-column"></div>
+                    <div class="plan-column">
+                        <a href="registro.html" class="btn btn-outline">Comenzar Gratis</a>
+                    </div>
+                    <div class="plan-column">
+                        <button class="btn btn-primary add-to-cart"
+                                data-plan="premium-hogar"
+                                data-name="Premium Hogar" 
+                                data-price="299"
+                                data-type="subscription"
+                                data-billing="monthly"
+                                data-description="Protección completa para tu hogar y familia - Incluye dispositivo IoT">
+                            Elegir Plan
+                        </button>
+                    </div>
+                    <div class="plan-column">
+                        <button class="btn btn-outline add-to-cart"
+                                data-plan="premium-plus"
+                                data-name="Premium Plus" 
+                                data-price="499"
+                                data-type="subscription"
+                                data-billing="monthly"
+                                data-description="Máxima protección para hogares exigentes - 2 dispositivos IoT">
+                            Elegir Plan
+                        </button>
+                    </div>
+                    <div class="plan-column">
+                        <button class="btn btn-outline add-to-cart"
+                                data-plan="business"
+                                data-name="Plan Business" 
+                                data-price="1499"
+                                data-type="subscription"
+                                data-billing="monthly"
+                                data-description="Para empresas medianas con múltiples ubicaciones - Hasta 10 dispositivos">
+                            Contactar Ventas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Preguntas Frecuentes -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+                <p class="section-subtitle">Resolvemos tus dudas sobre precios y planes</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-column">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>¿Hay un período de prueba gratuito?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sí, todos nuestros planes premium incluyen 14 días de prueba gratuita. No necesitas proporcionar datos de tarjeta de crédito para comenzar.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>¿Puedo cambiar de plan en cualquier momento?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutamente. Puedes mejorar o reducir tu plan en cualquier momento. Los cambios se reflejarán en tu próxima facturación.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>¿Qué métodos de pago aceptan?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Aceptamos tarjetas de crédito/débito (Visa, MasterCard, American Express), transferencias bancarias y PayPal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-column">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>¿El dispositivo IoT está incluido en el precio?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sí, en los planes Premium Hogar y superiores el dispositivo de monitoreo está incluido sin costo adicional.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>¿Hay descuentos por pago anual?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sí, ofrecemos 20% de descuento en todos los planes cuando eliges pago anual. Esto equivale a 2 meses gratis.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>¿Ofrecen facturación?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Sí, generamos facturas CFDI válidas para todos nuestros clientes en México. Puedes descargarlas desde tu dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="precios-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¿No estás seguro de qué plan elegir?</h2>
+                <p>Nuestro equipo de expertos te ayudará a encontrar la solución perfecta para tus necesidades</p>
+                <div class="cta-buttons">
+                    <a href="contacto.html" class="btn btn-large btn-primary">
+                        <i class="fas fa-comments"></i>
+                        Hablar con un Experto
+                    </a>
+                    <a href="solucion.html" class="btn btn-large btn-secondary">
+                        <i class="fas fa-play-circle"></i>
+                        Ver Demo en Vivo
+                    </a>
+                </div>
+                <div class="cta-features">
+                    <div class="feature">
+                        <i class="fas fa-clock"></i>
+                        <span>Respuesta en menos de 2 horas</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Asesoría personalizada</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-handshake"></i>
+                        <span>Sin compromiso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDA/c3ZnIj4KPHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjMwIiByeD0iNiIgZmlsbD0iIzAwQjBDNiIvPgo8cGF0aCBkPSJNNy41IDExLjI1SDIyLjVWMTMuODc1SDI0LjM3NVYxOC43NUgyMi41VjIxLjM3NUg3LjVWMTguNzVINS42MjVWMTMuODc1SDcuNVYxMS4yNVoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjE1IiBjeT0iMTYuMTI1IiByPSIyLjYyNSIgZmlsbD0iIzAwQjBDNiIvPgo8L3N2Zz4K" alt="Check Air HGO Logo">
+                        <span>Check Air HGO</span>
+                    </div>
+                    <p>Tecnología avanzada para un Hidalgo con aire más limpio.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="solucion.html">Solución</a></li>
+                        <li><a href="empresas.html">Para Empresas</a></li>
+                        <li><a href="hogares.html">Para Hogares</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +52 771 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@checkairhgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Hidalgo, México</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Check Air HGO. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="precios.js"></script>
+    <script src="carrito.js"></script>
+    <script src="paypal.js"></script>
+
+    <!-- Script para manejar el menú hamburguesa y logout -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // Cerrar menú al hacer clic en un enlace
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Manejar logout desde precios.html
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('logout-btn')) {
+                    e.preventDefault();
+                    // Aquí llamarías a la función de logout de Firebase
+                    console.log('Cerrar sesión clickeado desde precios.html');
+                    // Redirigir al index después de logout
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
